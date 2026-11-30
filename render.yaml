@@ -1,0 +1,19 @@
+# Render "Blueprint": lets you deploy this API on Render's FREE plan with a few clicks.
+# Render dashboard -> New -> Blueprint -> pick your GitHub repo.
+# (You can also create a Web Service by hand; see README "Deploy to the public internet".)
+services:
+  - type: web
+    name: chennai-metro-api        # becomes https://chennai-metro-api.onrender.com (if the name is free)
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: CORS_ORIGINS
+        value: "*"                 # change to your website address(es) to restrict browser access
+      # PORT is provided by Render automatically - do not set it.
