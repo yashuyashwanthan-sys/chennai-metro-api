@@ -524,3 +524,26 @@ chennai-metro-cli/
 * **No API keys or accounts**: the API is open; the only protection is the per-IP rate limit, which is kept in memory per server instance and resets on restart.
 * **Free hosting sleeps** (about a minute to wake) - see section 9.
 * Tested on Node.js 22 (Linux). The commands in this README use Windows PowerShell syntax, but they have not been run on Windows 11 itself; the code avoids OS-specific paths.
+
+## Deploy to Cloudflare Workers
+
+This repository includes a Cloudflare Workers entry point (`worker.js`) and Wrangler
+configuration (`wrangler.jsonc`). The regular Node.js server (`server.js`) remains
+available for local development. On Workers, API requests use Cloudflare's native Rate
+Limiting binding (60 requests per IP per 60-second period, approximate per location);
+the regular Node.js server continues to use `express-rate-limit`.
+
+From the project folder, use:
+
+```powershell
+npx wrangler dev
+```
+
+Test the local Worker URL shown by Wrangler, then deploy with:
+
+```powershell
+npx wrangler deploy
+```
+
+Wrangler will print the public `workers.dev` URL after deployment. No custom domain
+or paid API key is required for this setup. Cloudflare Workers Free plan limits apply.

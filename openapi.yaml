@@ -1,0 +1,56 @@
+
+openapi: 3.0.3
+
+info:
+  title: Chennai Metro API
+  description: REST API for Chennai Metro station information and journey planning.
+  version: 1.0.0
+
+servers:
+  - url: https://chennai-metro-api.yashuyashwanthan4.workers.dev
+    description: Live API hosted on Cloudflare Workers
+
+paths:
+
+  /health:
+    get:
+      summary: Check API health
+      description: Checks whether the Chennai Metro API is running.
+      responses:
+        '200':
+          description: API is running successfully
+
+  /api/v1/stations:
+    get:
+      summary: Get all metro stations
+      description: Returns the list of Chennai Metro stations.
+      responses:
+        '200':
+          description: Successfully retrieved metro stations
+
+  /api/v1/journey:
+    get:
+      summary: Plan a metro journey
+      description: Calculates a journey between two metro stations.
+      parameters:
+        - name: from
+          in: query
+          required: true
+          description: Starting metro station
+          schema:
+            type: string
+          example: Guindy
+
+        - name: to
+          in: query
+          required: true
+          description: Destination metro station
+          schema:
+            type: string
+          example: Airport
+
+      responses:
+        '200':
+          description: Journey calculated successfully
+        '400':
+          description: Invalid or missing station information

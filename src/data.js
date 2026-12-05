@@ -1,7 +1,5 @@
 // Loads data/metro.json once and builds the lookup tables the rest of the code needs.
-import fs from 'node:fs'
-
-const raw = JSON.parse(fs.readFileSync(new URL('../data/metro.json', import.meta.url), 'utf8'))
+import raw from '../data/metro.json' with { type: 'json' }
 
 export const meta = raw.meta
 export const stations = raw.stations
